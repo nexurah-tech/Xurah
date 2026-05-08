@@ -1,0 +1,122 @@
+import { AnalyticsData, AdminStats, Table } from "@/types";
+
+export const mockAnalytics: AnalyticsData = {
+  totalBookings: 1248,
+  totalRevenue: 187430,
+  avgRating: 4.7,
+  totalGuests: 3892,
+  occupancyRate: 78,
+  bookingsByDay: [
+    { day: "Mon", bookings: 28, revenue: 3200 },
+    { day: "Tue", bookings: 34, revenue: 4100 },
+    { day: "Wed", bookings: 42, revenue: 5300 },
+    { day: "Thu", bookings: 56, revenue: 7200 },
+    { day: "Fri", bookings: 89, revenue: 11400 },
+    { day: "Sat", bookings: 112, revenue: 14800 },
+    { day: "Sun", bookings: 76, revenue: 9600 },
+  ],
+  bookingsByTime: [
+    { time: "12:00", bookings: 45 },
+    { time: "12:30", bookings: 62 },
+    { time: "13:00", bookings: 78 },
+    { time: "13:30", bookings: 55 },
+    { time: "18:00", bookings: 89 },
+    { time: "18:30", bookings: 112 },
+    { time: "19:00", bookings: 134 },
+    { time: "19:30", bookings: 148 },
+    { time: "20:00", bookings: 121 },
+    { time: "20:30", bookings: 98 },
+    { time: "21:00", bookings: 67 },
+  ],
+  bookingsByStatus: [
+    { status: "Completed", count: 842 },
+    { status: "Confirmed", count: 248 },
+    { status: "Pending", count: 87 },
+    { status: "Cancelled", count: 56 },
+    { status: "Rejected", count: 15 },
+  ],
+  topDishes: [
+    { name: "Truffle Risotto", orders: 312 },
+    { name: "Wagyu Tenderloin", orders: 267 },
+    { name: "Sea Bass", orders: 198 },
+    { name: "Chef's Tasting", orders: 189 },
+    { name: "Chocolate Soufflé", orders: 145 },
+  ],
+  monthlyRevenue: [
+    { month: "Jan", revenue: 12400, bookings: 89 },
+    { month: "Feb", revenue: 15800, bookings: 112 },
+    { month: "Mar", revenue: 18200, bookings: 134 },
+    { month: "Apr", revenue: 21400, bookings: 156 },
+    { month: "May", revenue: 24800, bookings: 178 },
+    { month: "Jun", revenue: 22100, bookings: 162 },
+    { month: "Jul", revenue: 19600, bookings: 145 },
+    { month: "Aug", revenue: 21300, bookings: 158 },
+    { month: "Sep", revenue: 23700, bookings: 172 },
+    { month: "Oct", revenue: 26100, bookings: 189 },
+    { month: "Nov", revenue: 28400, bookings: 204 },
+    { month: "Dec", revenue: 32400, bookings: 234 },
+  ],
+};
+
+export const mockAdminStats: AdminStats = {
+  totalRestaurants: 248,
+  totalUsers: 12847,
+  totalBookings: 89432,
+  totalRevenue: 4128900,
+  activeRestaurants: 231,
+  pendingApprovals: 17,
+  monthlyGrowth: [
+    { month: "Jan", restaurants: 12, users: 842, revenue: 312000 },
+    { month: "Feb", restaurants: 18, users: 1120, revenue: 398000 },
+    { month: "Mar", restaurants: 24, users: 1340, revenue: 445000 },
+    { month: "Apr", restaurants: 15, users: 980, revenue: 367000 },
+    { month: "May", restaurants: 31, users: 1580, revenue: 521000 },
+    { month: "Jun", restaurants: 22, users: 1240, revenue: 476000 },
+  ],
+};
+
+export const mockTables: Table[] = [
+  { id: "table-001", restaurantId: "rest-001", name: "Table 1", capacity: 2, location: "indoor", isAvailable: true, description: "Romantic window table with city view" },
+  { id: "table-002", restaurantId: "rest-001", name: "Table 2", capacity: 4, location: "indoor", isAvailable: true, description: "Cozy central dining room table" },
+  { id: "table-003", restaurantId: "rest-001", name: "Table 3", capacity: 6, location: "indoor", isAvailable: false, description: "Large group table near bar" },
+  { id: "table-004", restaurantId: "rest-001", name: "Terrace A", capacity: 2, location: "outdoor", isAvailable: true, description: "Private outdoor terrace table" },
+  { id: "table-005", restaurantId: "rest-001", name: "Terrace B", capacity: 4, location: "outdoor", isAvailable: true, description: "Garden view outdoor seating" },
+  { id: "table-006", restaurantId: "rest-001", name: "Private Room", capacity: 12, location: "private", isAvailable: false, description: "Fully private dining room for events" },
+  { id: "table-007", restaurantId: "rest-001", name: "Bar Seat 1", capacity: 1, location: "bar", isAvailable: true, description: "Single bar counter seating" },
+  { id: "table-008", restaurantId: "rest-001", name: "Bar Seat 2", capacity: 1, location: "bar", isAvailable: true, description: "Single bar counter seating" },
+];
+
+export const mockTestimonials = [
+  {
+    id: "test-001",
+    name: "Priya Sharma",
+    role: "Food Blogger",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Priya",
+    content: "Xurah has completely transformed how I discover and book restaurants. The UI is stunning and the experience is seamless. I've found so many hidden gems through this platform!",
+    rating: 5,
+  },
+  {
+    id: "test-002",
+    name: "James Mitchell",
+    role: "Restaurant Owner",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=James",
+    content: "As a restaurant owner, Xurah has helped me manage reservations effortlessly. My no-show rate dropped by 40% and bookings increased by 60% in just three months!",
+    rating: 5,
+  },
+  {
+    id: "test-003",
+    name: "Emma Larsson",
+    role: "Culinary Enthusiast",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Emma",
+    content: "The booking flow is incredibly smooth. I love how I can see real-time availability and the confirmation emails are so professional. My go-to app for every dining occasion.",
+    rating: 5,
+  },
+  {
+    id: "test-004",
+    name: "Carlos Rivera",
+    role: "Business Executive",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Carlos",
+    content: "I use Xurah for all my client dinners. The ability to search by vibe and cuisine type saves me so much time. The restaurant owners are incredibly responsive through the platform.",
+    rating: 5,
+  },
+];

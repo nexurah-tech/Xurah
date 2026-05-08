@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-serif: var(--font-serif), "DM Serif Display", serif;
+  --font-script: var(--font-script), cursive;
+  --color-primary: #00594E;
+  --color-primary-light: #007a6c;
+  --color-primary-dark: #003d35;
+  --color-surface: #FFF6E4;
+  --color-surface-raised: #fdf0d5;
+  --color-surface-overlay: #f7e8c6;
+  --color-border: #e6dac1;
+  --color-text-primary: #00594E;
+  --color-text-secondary: #2d4a46;
+  --color-text-muted: #6b8a85;
+}
+
+:root {
+  --background: 40 100% 95%;
+  --foreground: 173 100% 17%;
+  --card: 40 100% 97%;
+  --card-foreground: 173 100% 17%;
+  --popover: 40 100% 97%;
+  --popover-foreground: 173 100% 17%;
+  --primary: 173 100% 17%;
+  --primary-foreground: 40 100% 95%;
+  --primary-dark: 173 100% 12%;
+  --secondary: 40 30% 90%;
+  --secondary-foreground: 173 100% 17%;
+  --muted: 40 20% 90%;
+  --muted-foreground: 173 20% 40%;
+  --accent: 173 100% 95%;
+  --accent-foreground: 173 100% 17%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 40 20% 85%;
+  --input: 40 20% 85%;
+  --ring: 173 100% 17%;
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 173 100% 8%;
+  --foreground: 40 100% 95%;
+  --card: 173 100% 10%;
+  --card-foreground: 40 100% 95%;
+  --popover: 173 100% 10%;
+  --popover-foreground: 40 100% 95%;
+  --primary: 173 100% 25%;
+  --primary-foreground: 40 100% 95%;
+  --secondary: 173 40% 15%;
+  --secondary-foreground: 40 100% 95%;
+  --muted: 173 30% 15%;
+  --muted-foreground: 40 20% 70%;
+  --accent: 173 40% 15%;
+  --accent-foreground: 173 100% 25%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 40 100% 95%;
+  --border: 173 30% 18%;
+  --input: 173 30% 18%;
+  --ring: 173 100% 25%;
+}
+
+/* Global Interactivity */
+a, button, [role="button"], input[type="checkbox"], input[type="radio"], select {
+  cursor: pointer;
+}
+
+/* Base styles */
+* {
+  border-color: hsl(var(--border));
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: 
+    radial-gradient(circle at 10% 20%, hsl(var(--primary) / 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, hsl(var(--primary) / 0.04) 0%, transparent 40%),
+    url('https://www.transparenttextures.com/patterns/leaves.png');
+  background-attachment: fixed;
+}
+
+/* Z-index & Overlap Fixes */
+header {
+  z-index: 50;
+}
+
+.modal-overlay {
+  z-index: 100;
+}
+
+/* Glass effect */
+.glass {
+  background: hsl(var(--card) / 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid hsl(var(--border) / 0.5);
+  box-shadow: 0 8px 32px 0 rgba(136, 176, 75, 0.1);
+}
+
+/* Leafy / Nature Decor */
+.leaf-accent {
+  position: relative;
+}
+.leaf-accent::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=200');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.15;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-dark)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, #88b04b 0%, #aed581 50%, #558b2f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .container { padding-left: 2rem; padding-right: 2rem; }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--muted-foreground) / 0.1) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Star rating */
+.star-filled { color: #f59e0b; }
+.star-empty { color: #d1d5db; }
+
+/* Input styles */
+.input-base {
+  width: 100%;
+  padding-block: 0.625rem;
+  padding-inline: 0.875rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.9375rem;
+  color: hsl(var(--foreground));
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.input-base:focus {
+  border-color: hsl(var(--primary) / 0.6);
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+}
+
+/* Ultra-Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #003d35;
+  border-radius: 100px;
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
+
+/* Hide scrollbar arrows */
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary)) transparent;
+}
+
+/* Card hover */
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px hsl(25 60% 8% / 0.12);
+}
